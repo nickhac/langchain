@@ -2139,6 +2139,24 @@ class BaseChatOpenAI(BaseChatModel):
             tools: If provided, sequence of `dict`, `BaseModel`, function, or `BaseTool`
                 to be converted to tool schemas.
             allow_fetching_images: Whether to allow fetching images for token counting.
+                Defaults to ``True``. Set to ``False`` to skip HTTP requests when
+                counting tokens for image-URL inputs.
+
+        Returns:
+            The number of tokens in the messages as an integer.
+
+        Example:
+            .. code-block:: python
+
+                from langchain_core.messages import HumanMessage, SystemMessage
+                from langchain_openai import ChatOpenAI
+
+                llm = ChatOpenAI(model="gpt-4o")
+                messages = [
+                    SystemMessage("You are a helpful assistant."),
+                    HumanMessage("What is 2 + 2?"),
+                ]
+                num_tokens = llm.get_num_tokens_from_messages(messages)
         """
         # TODO: Count bound tools as part of input.
         if tools is not None:
